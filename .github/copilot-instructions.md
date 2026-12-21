@@ -3,6 +3,15 @@
 ## Change workflow
 
 - For a new feature or behavior change, use the `spec-first-workflow` skill before implementation.
+- Jira project `IAA` is the canonical implementation backlog. Keep the Jira issue
+  matching the IAA task identifier synchronized with work:
+  - When implementation starts, move the issue to `In Progress` (`W toku`).
+  - After a commit is created successfully, move the issue to `In Review`
+    (`W trakcie weryfikacji`) for the committed work.
+  - Do not move the issue to Done; final review/merge status remains a separate
+    decision.
+  - If Jira access or the expected workflow transition is unavailable, report
+    the blocker; never guess or claim the Jira status changed.
 - Clarify the requested behavior and agree on an approach with the developer before creating a specification.
 - Ask focused clarification and decision questions with the `ask_user` tool; do not ask questions as plain-text responses.
 - An implementation request does not approve unresolved product or technical choices. Keep them open and do not implement work that depends on them until the developer decides.

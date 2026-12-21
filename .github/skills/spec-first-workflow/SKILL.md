@@ -104,7 +104,11 @@ When implementation is explicitly requested:
   implementation request does not resolve open decisions recorded in the
   specification.
 - Set status to `implementation in progress` while work is underway.
+- Transition the matching Jira issue in project `IAA` to `In Progress` when
+  implementation begins.
 - Follow repository instructions and existing code patterns. Make only changes needed to satisfy the specification.
 - Add focused tests for the agreed behavior and edge cases, and run the relevant validation.
 - Update the specification with implementation/verification notes and set status to `implemented` only after the requested behavior is complete and validation results are recorded. If blocked or validation fails, report that plainly and do not claim completion.
+- After each successful commit, transition the matching Jira issue to `In Review`.
+  Do not transition it to Done without a separate review decision.
 - Record any new material developer decisions in `DECISIONS.md`.
