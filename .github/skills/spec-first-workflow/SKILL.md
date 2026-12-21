@@ -7,6 +7,11 @@ description: Clarify a requested change with the developer, record an agreed spe
 
 Use this workflow for a new feature, a behavior change, or a request to define work before implementation. The specification phase is a conversation and documentation task, not a coding task.
 
+When an IAA task identifier is known, move its Jira issue to `In Progress`
+(`W toku`) as soon as work on the task begins. This includes specification,
+investigation, and planning; do not wait for implementation. If the transition
+cannot be made, report the blocker and do not claim the issue was updated.
+
 ## 1. Interview before deciding
 
 Treat the developer as the decision-maker, not as someone who has implicitly
@@ -104,8 +109,9 @@ When implementation is explicitly requested:
   implementation request does not resolve open decisions recorded in the
   specification.
 - Set status to `implementation in progress` while work is underway.
-- Transition the matching Jira issue in project `IAA` to `In Progress` when
-  implementation begins.
+- Keep the matching Jira issue in project `IAA` synchronized with the task;
+  its transition to `In Progress` should already have happened when task work
+  began, including during specification.
 - Follow repository instructions and existing code patterns. Make only changes needed to satisfy the specification.
 - Add focused tests for the agreed behavior and edge cases, and run the relevant validation.
 - Update the specification with implementation/verification notes and set status to `implemented` only after the requested behavior is complete and validation results are recorded. If blocked or validation fails, report that plainly and do not claim completion.

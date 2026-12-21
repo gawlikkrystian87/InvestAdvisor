@@ -42,6 +42,27 @@ dotnet run --project src/Server
 dotnet run --project src/Client
 ```
 
+### Local configuration and secrets
+
+The server loads configuration from the standard ASP.NET Core providers.
+Environment variables are suitable for deployment. In Development, ASP.NET
+Core User Secrets are enabled for the server project and kept outside the
+repository.
+
+Use the section and property names defined by the typed options for the feature
+you are configuring:
+
+```powershell
+dotnet user-secrets set "OptionsSection:Property" "your-local-value" --project src/Server
+$env:OptionsSection__Property = "your-deployment-value"
+```
+
+Replace the example names and values locally; never commit actual credentials.
+Secret option properties should be marked with `[Sensitive]` so validation
+failures redact their values. Register each feature's options through
+`AddValidatedOptions<TOptions>` to bind its section and validate it at startup.
+Provider-specific sections will be added by the provider implementation tasks.
+
 ## Quality checks
 
 ```sh
