@@ -50,8 +50,9 @@ Before writing a specification or changing code:
   open question. Never label it an agreed approach, accepted ADR, or confirmed
   developer decision.
 - If the developer declines or cannot decide, do not guess. Record the open
-  item and keep the specification status `new`; stop before implementation if
-  the open choice affects the implementation.
+  item and keep the specification status `IN PROGRESS` while specification
+  work remains unresolved; use `NEW` only before specification work starts.
+  Stop before implementation if the open choice affects the implementation.
 
 Do not create task specification files until the task can be named and its
 initial scope is clear. If a necessary decision is still open, ask before
@@ -83,7 +84,9 @@ Use English for technical specification files. Keep them focused on this task.
 
 `SPEC.md` should contain:
 
-1. Title and status: `new`, `spec done`, `implementation in progress`, or `implemented`.
+1. A `## Status` section immediately after the title, with one uppercase value
+   on the following line: `NEW`, `IN PROGRESS`, `READY FOR IMPLEMENTATION`, or
+   `IMPLEMENTED`.
 2. Context/problem and intended outcome.
 3. Scope and non-goals.
 4. Agreed behavior and approach, including relevant interfaces or data-flow details.
@@ -94,7 +97,18 @@ Use English for technical specification files. Keep them focused on this task.
 
 `DECISIONS.md` should list each material developer decision with its date (when known), the decision, rationale, and consequences. Include alternatives considered when they help explain the choice. Record unresolved items as open questions, not decisions. Do not invent dates, decisions, or rationale.
 
-Set status to `spec done` only when the developer has agreed to a sufficiently clear scope and approach, acceptance criteria are testable, and there are no unresolved implementation-blocking questions. Otherwise use `new` and make remaining questions explicit. A specification may be refined later; preserve the decision history and update the status and documents accordingly.
+Use uppercase specification statuses independently of Jira statuses:
+
+- `NEW`: the task has been recorded, but specification work has not started.
+- `IN PROGRESS`: the task scope or approach is being clarified or documented.
+- `READY FOR IMPLEMENTATION`: scope, approach, and acceptance criteria are
+  agreed and clear enough to implement.
+- `IMPLEMENTED`: the requested implementation is complete and verified.
+
+Keep the spec at `READY FOR IMPLEMENTATION` while implementation work is
+underway. Set it to `IMPLEMENTED` only after implementation and applicable
+verification are complete. A specification may be refined later; preserve the
+decision history and update the status and documents accordingly.
 
 ## 4. Stop after specification
 
@@ -108,13 +122,17 @@ When implementation is explicitly requested:
 - Recheck that material implementation choices are explicitly approved. An
   implementation request does not resolve open decisions recorded in the
   specification.
-- Set status to `implementation in progress` while work is underway.
+- Keep the spec status at `READY FOR IMPLEMENTATION` while coding is underway;
+  this status describes the specification, not Jira's implementation status.
 - Keep the matching Jira issue in project `IAA` synchronized with the task;
   its transition to `In Progress` should already have happened when task work
   began, including during specification.
 - Follow repository instructions and existing code patterns. Make only changes needed to satisfy the specification.
 - Add focused tests for the agreed behavior and edge cases, and run the relevant validation.
-- Update the specification with implementation/verification notes and set status to `implemented` only after the requested behavior is complete and validation results are recorded. If blocked or validation fails, report that plainly and do not claim completion.
+- Update the specification with implementation/verification notes and set
+  status to `IMPLEMENTED` only after the requested behavior is complete and
+  validation results are recorded. If blocked or validation fails, report that
+  plainly and do not claim completion.
 - After each successful commit, transition the matching Jira issue to `In Review`.
   Do not transition it to Done without a separate review decision.
 - Record any new material developer decisions in `DECISIONS.md`.

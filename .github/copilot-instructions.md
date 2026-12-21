@@ -23,7 +23,14 @@
 - Specification work must not change application code. Create or update only the task's files under `spec/<task-slug>/`.
 - Do not implement a specification unless the developer explicitly asks for implementation. A request to discuss, review, or refine a specification is not authorization to change code.
 - Record developer decisions and their rationale in the task's `DECISIONS.md`. Keep unresolved questions visible; do not silently turn assumptions into decisions.
-- Mark a task `spec done` only when its scope, approach, and acceptance criteria are clear and recorded. Mark it `implemented` only after requested implementation and applicable verification are complete.
+- Keep each task's specification status in its `SPEC.md`, independently of
+  Jira status. Put the status in a `## Status` section immediately after the
+  title, with one uppercase value on the next line: `NEW` before specification
+  work, `IN PROGRESS` while its scope or approach is being clarified,
+  `READY FOR IMPLEMENTATION` once its scope, approach, and acceptance criteria
+  are agreed, and `IMPLEMENTED` only after requested implementation and
+  applicable verification are complete. Keep the spec at `READY FOR
+  IMPLEMENTATION` while coding is underway.
 
 ## GitHub contribution workflow
 

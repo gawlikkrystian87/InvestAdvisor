@@ -1,6 +1,7 @@
 # IAA-001: Establish Architecture and ADRs
 
-Title and status: IAA-001 architecture baseline, `implemented`
+## Status
+IMPLEMENTED
 
 ## Context/problem
 

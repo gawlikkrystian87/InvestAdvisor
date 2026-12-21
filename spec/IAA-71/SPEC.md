@@ -1,6 +1,7 @@
 # IAA-71: Repository and Containerized Development
 
-Title and status: IAA-71 repository and containerized development, `implemented`
+## Status
+IMPLEMENTED
 
 ## Context/problem
 

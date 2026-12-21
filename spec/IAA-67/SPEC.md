@@ -1,6 +1,7 @@
 # IAA-67: Configuration and Secret Management
 
-Title and status: IAA-67 configuration and secret management, `implemented`
+## Status
+IMPLEMENTED
 
 ## Context/problem
 
