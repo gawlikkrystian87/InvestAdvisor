@@ -1,6 +1,7 @@
 # Jira Backlog as Source of Truth
 
-Title and status: Jira backlog source of truth, `spec done`
+## Status
+READY FOR IMPLEMENTATION
 
 ## Context/problem
 

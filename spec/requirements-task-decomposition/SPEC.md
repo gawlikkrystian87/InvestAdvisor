@@ -1,6 +1,7 @@
 # Requirements Task Decomposition
 
-Title and status: Requirements backlog decomposition, `spec done`
+## Status
+READY FOR IMPLEMENTATION
 
 ## Context
 

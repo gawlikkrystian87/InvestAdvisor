@@ -1,6 +1,7 @@
 # Jira Status Synchronization
 
-Title and status: Jira status synchronization, `implemented`
+## Status
+IMPLEMENTED
 
 ## Context/problem
 
