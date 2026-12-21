@@ -9,6 +9,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>InvestAdvisor.Server.2c52ee4c-59d1-46cf-b731-8d8a82ff24ce</UserSecretsId>
   </PropertyGroup>
 
 </Project>

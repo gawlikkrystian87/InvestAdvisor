@@ -10,10 +10,10 @@ This allowed implementation and commit state to diverge from the Jira board.
 
 ## Intended outcome
 
-Keep the Jira issue for an IAA task aligned with implementation and commit
-events:
+Keep the Jira issue for an IAA task aligned with task work and commit events:
 
-- implementation start moves the issue to In Progress;
+- any work start (including specification, investigation, or planning) moves
+  the issue to In Progress;
 - successful commit moves the issue to In Review;
 - Done remains a separate review/merge decision.
 
@@ -21,6 +21,8 @@ events:
 
 - Add Jira status synchronization to repository-level Copilot instructions.
 - Add the lifecycle rules to the Git/commit and specification workflows.
+- Transition to In Progress at the start of any work on an identified IAA task,
+  not only at implementation start.
 - Define failure behavior when Jira access or a transition is unavailable.
 
 ## Non-goals
@@ -33,8 +35,9 @@ events:
 ## Agreed behavior and approach
 
 The IAA task identifier must come from a conforming task branch or an explicit
-task reference. Before implementation starts, transition the matching Jira issue
-to `In Progress` (`W toku`).
+task reference. As soon as any work starts on that task—including specification,
+investigation, or planning—transition the matching Jira issue to `In Progress`
+(`W toku`). Do not wait for implementation.
 
 After a commit for that task is created successfully, transition the matching
 Jira issue to `In Review` (`W trakcie weryfikacji`). If the commit fails, do
@@ -46,8 +49,8 @@ without claiming that the status changed.
 
 ## Acceptance criteria
 
-- Repository instructions explicitly require In Progress at implementation
-  start.
+- Repository instructions explicitly require In Progress when any work starts,
+  including specification, investigation, and planning.
 - Commit workflow instructions explicitly require In Review after a successful
   commit.
 - Instructions do not require or imply automatic movement to Done.

@@ -5,7 +5,9 @@
 - For a new feature or behavior change, use the `spec-first-workflow` skill before implementation.
 - Jira project `IAA` is the canonical implementation backlog. Keep the Jira issue
   matching the IAA task identifier synchronized with work:
-  - When implementation starts, move the issue to `In Progress` (`W toku`).
+  - At the start of any work on an identified IAA task—including specification,
+    investigation, planning, or implementation—move the issue to `In Progress`
+    (`W toku`). Do not wait for implementation to begin.
   - After a commit is created successfully, move the issue to `In Review`
     (`W trakcie weryfikacji`) for the committed work.
   - Do not move the issue to Done; final review/merge status remains a separate

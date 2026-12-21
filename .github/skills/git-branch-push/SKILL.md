@@ -34,8 +34,10 @@ feature/IAA-xxx_<keyword>
 2. Ensure the work is on a correctly named task branch. Do not push commits
    made on `master` or another nonconforming branch. If changing branches could
    endanger uncommitted work, stop and ask before proceeding.
-3. Extract the IAA task identifier from the branch and move the matching Jira
-   issue to `In Progress` before implementation work begins.
+3. Use the explicit task reference or conforming branch to identify the IAA
+   issue, and ensure it is moved to `In Progress` (`W toku`) as soon as work
+   begins—including specification, investigation, and planning. Do not wait
+   for implementation or branch preparation.
 4. Run the smallest relevant validation and review the exact staged diff.
 5. Stage and commit only changes belonging to this task. Follow repository
    commit-message conventions, including required trailers.
