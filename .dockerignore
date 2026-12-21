@@ -1,0 +1,9 @@
+.git
+.github
+.vs
+.vscode
+.env
+deploy/secrets/
+**/bin/
+**/obj/
+**/TestResults/

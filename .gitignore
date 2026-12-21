@@ -10,3 +10,13 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# .NET build outputs
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+
+# Local configuration and generated secrets
+.env
+deploy/secrets/

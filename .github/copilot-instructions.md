@@ -6,6 +6,9 @@
 - Clarify the requested behavior and agree on an approach with the developer before creating a specification.
 - Ask focused clarification and decision questions with the `ask_user` tool; do not ask questions as plain-text responses.
 - An implementation request does not approve unresolved product or technical choices. Keep them open and do not implement work that depends on them until the developer decides.
+- Treat implementation details that materially affect the stack, architecture, packaging, security, persistence, compatibility, or support window as unresolved unless the request or an approved specification explicitly decides them. Do not select a "reasonable default" and proceed: present concise options and trade-offs with `ask_user`, then wait for the developer's choice.
+- Before recording a version choice, verify that it satisfies the task's support and compatibility requirements as of the current date. Do not infer current support from labels such as "LTS" or from the environment's installed SDKs.
+- Do not create or modify application, build, container, or dependency files until every material choice required for those changes is explicitly approved and recorded in the task specification.
 - Specification work must not change application code. Create or update only the task's files under `spec/<task-slug>/`.
 - Do not implement a specification unless the developer explicitly asks for implementation. A request to discuss, review, or refine a specification is not authorization to change code.
 - Record developer decisions and their rationale in the task's `DECISIONS.md`. Keep unresolved questions visible; do not silently turn assumptions into decisions.
