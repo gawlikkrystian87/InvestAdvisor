@@ -36,7 +36,7 @@ client assets are published into the server's static web root.
 **Rationale:** These are the approved architecture and database choices
 recorded in IAA-001.
 
-**Consequences:** IAA-002 establishes the repository and Compose foundation
+**Consequences:** IAA-71 establishes the repository and Compose foundation
 within this architecture.
 
 ## Open questions
