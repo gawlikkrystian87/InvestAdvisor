@@ -63,6 +63,19 @@ failures redact their values. Register each feature's options through
 `AddValidatedOptions<TOptions>` to bind its section and validate it at startup.
 Provider-specific sections will be added by the provider implementation tasks.
 
+### Owner passkey setup
+
+Set a secret bootstrap code before the first owner is registered:
+
+```powershell
+$env:InvestAdvisor__Auth__BootstrapCode="replace-with-a-random-code"
+dotnet run --project src/Server
+```
+
+Docker Compose reads `BOOTSTRAP_CODE` from `deploy/env.example` by default.
+Replace `change-me` with a random value before starting the stack. The
+bootstrap code is accepted only until the first passkey owner is registered.
+
 ## Quality checks
 
 ```sh
