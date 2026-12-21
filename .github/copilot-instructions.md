@@ -4,10 +4,20 @@
 
 - For a new feature or behavior change, use the `spec-first-workflow` skill before implementation.
 - Clarify the requested behavior and agree on an approach with the developer before creating a specification.
+- Ask focused clarification and decision questions with the `ask_user` tool; do not ask questions as plain-text responses.
+- An implementation request does not approve unresolved product or technical choices. Keep them open and do not implement work that depends on them until the developer decides.
 - Specification work must not change application code. Create or update only the task's files under `spec/<task-slug>/`.
 - Do not implement a specification unless the developer explicitly asks for implementation. A request to discuss, review, or refine a specification is not authorization to change code.
 - Record developer decisions and their rationale in the task's `DECISIONS.md`. Keep unresolved questions visible; do not silently turn assumptions into decisions.
 - Mark a task `spec done` only when its scope, approach, and acceptance criteria are clear and recorded. Mark it `implemented` only after requested implementation and applicable verification are complete.
+
+## GitHub contribution workflow
+
+- Use the `git-branch-push` skill for branch, commit, and push work, and the `github-pull-request` skill when preparing a pull request.
+- Use only task branches named `feature/IAA-xxx_<keyword>`, with the exact IAA task ID and a keyword suffix of at most 15 characters.
+- Never push to `master`. Pull requests may target `master`; this does not permit direct pushes to it.
+- When creating a pull request, add concise inline comments to genuinely non-obvious changed code where an explanation would help reviewers. Do not add filler comments.
+- A request to implement changes is not by itself authorization to push or create a pull request; the developer must explicitly request publishing.
 
 ## Engineering practices
 
