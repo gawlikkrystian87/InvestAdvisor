@@ -34,9 +34,23 @@ feature/IAA-xxx_<keyword>
 2. Ensure the work is on a correctly named task branch. Do not push commits
    made on `master` or another nonconforming branch. If changing branches could
    endanger uncommitted work, stop and ask before proceeding.
-3. Run the smallest relevant validation and review the exact staged diff.
-4. Stage and commit only changes belonging to this task. Follow repository
+3. Extract the IAA task identifier from the branch and move the matching Jira
+   issue to `In Progress` before implementation work begins.
+4. Run the smallest relevant validation and review the exact staged diff.
+5. Stage and commit only changes belonging to this task. Follow repository
    commit-message conventions, including required trailers.
+
+## Jira status synchronization
+
+After a commit is created successfully, move the matching Jira issue to
+`In Review` (`W trakcie weryfikacji`). Keep it in `In Review` while the commit
+is awaiting review, and do not move it to Done automatically.
+
+- A failed commit does not trigger the In Review transition.
+- A task with no identifiable IAA task ID must not be associated with a Jira
+  issue.
+- If Jira access or the expected transition is unavailable, stop status
+  synchronization and report the blocker explicitly.
 
 ## Push safety
 
