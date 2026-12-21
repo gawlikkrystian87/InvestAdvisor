@@ -1,0 +1,113 @@
+@page "/login"
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<PageTitle>Logowanie - InvestAdvisor</PageTitle>
+
+<main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">InvestAdvisor</h1>
+
+        @if (_loading)
+        {
+            <p role="status">Sprawdzanie konfiguracji...</p>
+        }
+        else if (!_configured)
+        {
+            <p>Skonfiguruj pierwszego właściciela hasłem jednorazowym z serwera.</p>
+            <label for="bootstrap-code">Kod uruchomieniowy</label>
+            <input id="bootstrap-code"
+                   type="password"
+                   autocomplete="off"
+                   @bind="_bootstrapCode"
+                   disabled="@_busy" />
+            <button type="button" @onclick="RegisterOwner" disabled="@_busy">
+                Zarejestruj własny klucz
+            </button>
+        }
+        else
+        {
+            <p>Zaloguj się zarejestrowanym kluczem passkey.</p>
+            <button type="button" @onclick="SignIn" disabled="@_busy">
+                Zaloguj hasłem biometrycznym
+            </button>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <p class="login-message" role="alert">@_message</p>
+        }
+    </section>
+</main>
+
+@code {
+    private IJSObjectReference? _module;
+    private bool _loading = true;
+    private bool _configured;
+    private bool _busy;
+    private string _bootstrapCode = string.Empty;
+    private string _message = string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        _module = await JS.InvokeAsync<IJSObjectReference>(
+            "import",
+            "./auth/passkeys.js");
+        _configured = await _module.InvokeAsync<bool>("isOwnerConfigured");
+        _loading = false;
+        StateHasChanged();
+    }
+
+    private async Task RegisterOwner()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        _busy = true;
+        _message = string.Empty;
+        try
+        {
+            await _module.InvokeVoidAsync("registerOwner", _bootstrapCode);
+            Navigation.NavigateTo("/", true);
+        }
+        catch (JSException exception)
+        {
+            _message = exception.Message;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task SignIn()
+    {
+        if (_module is null)
+        {
+            return;
+        }
+
+        _busy = true;
+        _message = string.Empty;
+        try
+        {
+            await _module.InvokeVoidAsync("loginOwner");
+            Navigation.NavigateTo("/", true);
+        }
+        catch (JSException exception)
+        {
+            _message = exception.Message;
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

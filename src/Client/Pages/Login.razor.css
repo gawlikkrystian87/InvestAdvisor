@@ -1,0 +1,37 @@
+.login-page {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+}
+
+.login-card {
+    width: min(28rem, 100%);
+    padding: 2rem;
+    border: 1px solid #d7dce2;
+    border-radius: 0.75rem;
+    background: #fff;
+    display: grid;
+    gap: 1rem;
+}
+
+.login-card input,
+.login-card button {
+    min-height: 2.75rem;
+}
+
+.login-card button {
+    border: 0;
+    border-radius: 0.5rem;
+    background: #2457d6;
+    color: #fff;
+    cursor: pointer;
+}
+
+.login-card button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.login-message {
+    color: #a12622;
+}
