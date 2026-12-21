@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet format InvestAdvisor.sln --verify-no-changes
+      - run: dotnet build InvestAdvisor.sln --configuration Release
+      - run: dotnet test InvestAdvisor.sln --configuration Release --no-build

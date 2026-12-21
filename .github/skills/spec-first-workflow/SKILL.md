@@ -27,6 +27,20 @@ Before writing a specification or changing code:
 - Continue until the developer explicitly chooses or approves each
   implementation-blocking decision. Silence, a request to implement, or
   acceptance of one choice does not approve the others.
+- An implementation request authorizes only choices already explicit in the
+  request or approved specification. It is not permission to fill material
+  gaps with defaults, even when a choice appears conventional or low-risk.
+  Stack versions, runtime support windows, project/container topology, and
+  dependency selections are material when they affect compatibility, support,
+  deployment, or future work.
+- Verify time-sensitive claims, especially lifecycle and support status,
+  against current authoritative information before proposing a version
+  decision. Do not treat an installed SDK or an "LTS" label alone as evidence
+  that a version meets the requested support window.
+- Before implementation, compare each planned material choice with the
+  developer-approved decisions. If a necessary choice is absent or conflicts,
+  stop and ask with `ask_user`; do not edit application, build, container, or
+  dependency files while waiting.
 - Keep any unapproved recommendation labeled as a proposal and list it as an
   open question. Never label it an agreed approach, accepted ADR, or confirmed
   developer decision.
