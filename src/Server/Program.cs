@@ -1,5 +1,9 @@
 using System.Security.Cryptography;
 using InvestAdvisor.Infrastructure.Persistence;
+using InvestAdvisor.Infrastructure.Imports;
+using InvestAdvisor.Infrastructure.Imports.Brokers.Xtb;
+using InvestAdvisor.Application.Imports;
+using InvestAdvisor.Server.Imports;
 using InvestAdvisor.Server.Auth;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
@@ -42,6 +46,13 @@ else
         options.UseNpgsql(connectionString));
 }
 
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<XtbTransactionImporter>();
+builder.Services.AddScoped<IImportWorkflow, ImportWorkflowService>();
+builder.Services.AddScoped<ImportJobProcessor>();
+if (!string.Equals(databaseProvider, "InMemory", StringComparison.OrdinalIgnoreCase))
+    builder.Services.AddHostedService<ImportJobBackgroundService>();
+
 builder.Services
     .AddIdentityCore<OwnerUser>(options =>
     {
@@ -65,6 +76,24 @@ builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
                 : CookieSecurePolicy.Always;
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
+        options.Events.OnRedirectToLogin = context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api"))
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            else
+                context.Response.Redirect(context.RedirectUri);
+
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api"))
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            else
+                context.Response.Redirect(context.RedirectUri);
+
+            return Task.CompletedTask;
+        };
     });
 
 builder.Services.AddAuthorization();
@@ -98,7 +127,9 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<OwnerDbContext>();
-    await dbContext.Database.EnsureCreatedAsync();
+    await DatabaseInitialization.ApplyMigrationsAsync(
+        dbContext,
+        CancellationToken.None);
 }
 
 app.Use(async (context, next) =>
@@ -135,6 +166,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapImportEndpoints();
 
 var auth = app.MapGroup("/auth");
 

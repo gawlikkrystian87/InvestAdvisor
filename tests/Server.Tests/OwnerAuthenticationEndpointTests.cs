@@ -59,6 +59,14 @@ public sealed class OwnerAuthenticationEndpointTests : IClassFixture<ServerTestF
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Import_status_requires_owner_authentication()
+    {
+        using var response = await _client.GetAsync($"/api/imports/{Guid.NewGuid()}");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
     private async Task<(string HeaderName, string? Token)> GetCsrfAsync()
     {
         using var response = await _client.GetAsync("/auth/csrf");
