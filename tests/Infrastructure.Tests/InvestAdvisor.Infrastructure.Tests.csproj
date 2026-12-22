@@ -22,4 +22,9 @@
     <ProjectReference Include="..\..\src\Infrastructure\InvestAdvisor.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="TestData\XTB\*.csv"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
